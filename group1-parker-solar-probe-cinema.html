@@ -26,9 +26,72 @@
   .brand{position:absolute;left:64px;top:16px;z-index:5;font-family:var(--title);font-size:24px;color:var(--red);letter-spacing:1px}
   .brand span{font-family:var(--font);font-size:14px;color:var(--dim);margin-left:10px;letter-spacing:0;font-weight:500}
   .slide{position:absolute;inset:0;z-index:2;padding:58px 64px 56px;display:none;flex-direction:column}
-  .slide.active{display:flex;animation:fade .6s ease}
-  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .slide.active{display:flex;animation:inR .7s cubic-bezier(.2,.7,.2,1)}
+  .slide.active[data-dir="prev"]{animation-name:inL}
+  @keyframes inR{from{opacity:0;transform:translateX(70px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+  @keyframes inL{from{opacity:0;transform:translateX(-70px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
   .slide.active .fig{animation:kb 1.4s cubic-bezier(.2,.7,.2,1)}
+  /* 순서대로 등장 */
+  .slide.active .ep{animation:up .6s .15s both}
+  .slide.active h2{animation:up .7s .25s both}
+  .slide.active .key{animation:keyin .9s .45s both}
+  .slide.active .cap{animation:up .8s 1.3s both}
+  .slide.active .refs li{animation:up .6s both}
+  .slide.active .refs li:nth-child(1){animation-delay:.6s}.slide.active .refs li:nth-child(2){animation-delay:.8s}
+  .slide.active .refs li:nth-child(3){animation-delay:1s}.slide.active .refs li:nth-child(4){animation-delay:1.2s}
+  .slide.active .refs li:nth-child(5){animation-delay:1.4s}
+  @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes keyin{from{opacity:0;background-size:0% 100%;transform:translateX(-20px)}to{opacity:1;background-size:100% 100%;transform:none}}
+  .key{background-repeat:no-repeat}
+  /* 빨간 강조 단어의 은은한 빛 */
+  h2 .u{animation:redglow 2.6s ease-in-out infinite alternate}
+  @keyframes redglow{from{text-shadow:0 0 0 rgba(229,35,43,0)}to{text-shadow:0 0 18px rgba(229,35,43,.75),0 0 40px rgba(229,35,43,.35)}}
+  /* 표지 */
+  .cover.active .badge{animation:spread 1.2s .1s both}
+  @keyframes spread{from{opacity:0;letter-spacing:18px}to{opacity:1;letter-spacing:3px}}
+  .cover.active .hero h1{animation:wipe 1.2s .35s cubic-bezier(.6,0,.2,1) both}
+  @keyframes wipe{from{clip-path:inset(0 100% 0 0);transform:translateX(-12px)}to{clip-path:inset(0 0 0 0);transform:none}}
+  .cover.active .meta{animation:up .7s 1.1s both}
+  .cover.active .hero .key{animation:keyin .9s 1.3s both}
+  .cover.active .btn{animation:pop .6s both}
+  .cover.active .btn.play{animation:pop .6s 1.7s both,ring 2s 2.4s infinite}
+  .cover.active .btn.info{animation-delay:1.85s}
+  @keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+  @keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 18px rgba(255,255,255,0)}}
+  .cover.active .herobg{animation:zoomout 2.4s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes zoomout{from{transform:scale(1.15);opacity:0}to{transform:none;opacity:1}}
+  /* SVG 속 움직임 */
+  .slide.active svg text{animation:tin .6s both}
+  @keyframes tin{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+  svg text{transform-box:fill-box;transform-origin:center}
+  .slide.active .dash{animation:flow 1.1s linear infinite}
+  @keyframes flow{to{stroke-dashoffset:-34}}
+  .rays{transform-box:fill-box;transform-origin:center;animation:spin 70s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .sunfill{transform-box:fill-box;transform-origin:center;animation:sunpulse 3.2s ease-in-out infinite}
+  @keyframes sunpulse{50%{scale:1.035;opacity:.9}}
+  .fig use,.herobg use{animation:bob 3s ease-in-out infinite}
+  @keyframes bob{50%{translate:0 -7px}}
+  .flame{transform-box:fill-box;transform-origin:top center;animation:flame .18s ease-in-out infinite alternate}
+  @keyframes flame{to{scale:1 1.35}}
+  .slide.active svg text.hot{animation:tin .6s both,hot 1.4s 1s ease-in-out infinite alternate}
+  @keyframes hot{to{fill:#ffd27a;text-shadow:0 0 12px #ff8a3d}}
+  .slide.active svg text.pulse{animation:tin .6s both,qpulse 1.2s 1s ease-in-out infinite}
+  @keyframes qpulse{50%{scale:1.35}}
+  .slide.active svg text.glowtxt{animation:tin .6s both,qpulse 2.2s 1.5s ease-in-out infinite}
+  .slide.active .slideL{animation:slideL 1.2s .3s cubic-bezier(.2,.7,.2,1) both}
+  .slide.active .slideR{animation:slideR 1.2s .3s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes slideL{from{translate:-160px 0;opacity:0}to{translate:0 0;opacity:1}}
+  @keyframes slideR{from{translate:160px 0;opacity:0}to{translate:0 0;opacity:1}}
+  .zig{transform-box:fill-box;transform-origin:center;animation:zig .9s ease-in-out infinite alternate}
+  @keyframes zig{to{scale:1.25 1.25;stroke:#fff}}
+  .spark{fill:#ffd27a;filter:url(#glow)} .spark.b{fill:#6ec8ff}
+  #tl i::after{animation:knob 1.6s infinite}
+  @keyframes knob{0%{box-shadow:0 0 0 0 rgba(229,35,43,.7)}100%{box-shadow:0 0 0 12px rgba(229,35,43,0)}}
+  .brand{animation:up .8s both}
+  /* 움직임 끄기 (M 키 또는 시스템 설정) */
+  body.nomotion *,body.nomotion *::before,body.nomotion *::after{animation:none!important;transition:none!important}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   @keyframes kb{from{transform:scale(1.06);opacity:0}to{transform:scale(1);opacity:1}}
   .ep{font-size:16px;color:var(--dim);font-weight:700;letter-spacing:.5px}
   .ep b{color:#fff;background:var(--red);padding:2px 9px;border-radius:3px;margin-right:10px;font-size:14px;letter-spacing:1px}
@@ -136,6 +199,9 @@
     <path class="c dash" d="M790,340 L640,340" marker-end="url(#ah)"/>
     <path class="c dash" d="M820,430 L640,465" marker-end="url(#ah)"/>
     <text x="655" y="300" font-size="21">← 태양풍</text>
+    <circle class="spark" r="5"><animateMotion dur="2.2s" repeatCount="indefinite" path="M820,250 L640,215"/></circle>
+    <circle class="spark" r="5"><animateMotion dur="2.2s" begin="-.7s" repeatCount="indefinite" path="M790,340 L640,340"/></circle>
+    <circle class="spark" r="5"><animateMotion dur="2.2s" begin="-1.4s" repeatCount="indefinite" path="M820,430 L640,465"/></circle>
     <use href="#probe" transform="translate(745,515) scale(-2.2,2.2)"/>
     <text x="745" y="598" text-anchor="middle" class="tb b" font-size="22">파커 태양 탐사선</text>
   </svg>
@@ -163,7 +229,7 @@
       <g class="rays o" data-cx="190" data-cy="165" data-r1="98" data-r2="140" data-n="14"></g>
       <text x="190" y="158" text-anchor="middle" class="b ty">표면(광구)</text>
       <text x="190" y="190" text-anchor="middle" class="ty">약 5,500 °C</text>
-      <text x="190" y="28" text-anchor="middle" class="to b">코로나: 100만 °C 이상!</text>
+      <text x="190" y="28" text-anchor="middle" class="to b hot">코로나: 100만 °C 이상!</text>
       <path class="c thin" d="M335,165 L455,165" marker-end="url(#ah)"/>
       <text x="395" y="150" text-anchor="middle" font-size="21" class="td">왜?</text>
       <ellipse class="c" cx="575" cy="165" rx="115" ry="48"/>
@@ -195,7 +261,7 @@
       <path class="c" d="M120,215 L120,95 Q140,40 160,95 L160,215 Z"/>
       <path class="c thin" d="M120,180 L98,215 L120,215 M160,180 L182,215 L160,215"/>
       <circle class="c bl thin" cx="140" cy="115" r="10"/>
-      <path class="c o" d="M126,222 Q140,270 154,222 M132,224 Q140,252 148,224"/>
+      <path class="c o flame" d="M126,222 Q140,270 154,222 M132,224 Q140,252 148,224"/>
       <text x="140" y="300" text-anchor="middle" font-size="22">델타 Ⅳ 헤비 로켓</text>
       <!-- 탐사선과 방열판 -->
       <use href="#probe" transform="translate(470,95) scale(1.7)"/>
@@ -236,6 +302,8 @@
       <ellipse class="c thin bl" cx="285" cy="190" rx="90" ry="78" opacity=".85"/>
       <ellipse class="c thin bl" cx="273" cy="190" rx="75" ry="55" opacity=".75"/>
       <ellipse class="c bl" cx="267" cy="190" rx="70" ry="38"/>
+      <circle class="spark b" r="6"><animateMotion dur="3.5s" repeatCount="indefinite" path="M197,190 a70,38 0 1,1 140,0 a70,38 0 1,1 -140,0"/></circle>
+      <circle class="spark b" r="4" opacity=".7"><animateMotion dur="7s" repeatCount="indefinite" path="M160,190 a120,109 0 1,1 240,0 a120,109 0 1,1 -240,0"/></circle>
       <circle class="c y sunfill" cx="330" cy="190" r="10"/>
       <text x="350" y="182" class="ty b" font-size="22">태양</text>
       <circle class="c g" cx="205" cy="190" r="9"/>
@@ -271,13 +339,14 @@
   <h2>처음으로 <span class="u">코로나 속으로!</span></h2>
   <div class="key">2021년, 파커는 처음으로 코로나 안에 들어가 입자와 자기장을 직접 측정했어요.</div>
   <div class="fig">
-    <svg viewBox="0 0 1000 330" role="img" aria-label="코로나 경계 안으로 들어간 파커 탐사선과 측정 내용">
+    <svg style="overflow:hidden" viewBox="0 0 1000 330" role="img" aria-label="코로나 경계 안으로 들어간 파커 탐사선과 측정 내용">
       <circle class="c y sunfill" cx="-40" cy="165" r="170"/>
       <text x="40" y="172" class="ty b" font-size="30">태양</text>
       <path class="c o dash" d="M-40,-155 A320,320 0 0 1 -40,485"/>
       <text x="292" y="22" class="to b" font-size="22">코로나의 바깥 경계</text>
       <text x="292" y="48" class="to" font-size="20">(알프벤 임계면, 태양 중심에서 약 1,300만 km)</text>
       <path class="c bl dash thin" d="M420,10 Q220,165 420,320" marker-end="url(#ahb)"/>
+      <circle class="spark b" r="7"><animateMotion dur="4s" repeatCount="indefinite" path="M420,10 Q220,165 420,320"/></circle>
       <use href="#probe" transform="translate(265,165) scale(1.3)"/>
       <text x="215" y="240" class="tb b" font-size="22">2021. 4. 28</text>
       <text x="215" y="266" class="tb" font-size="22">코로나 진입!</text>
@@ -289,7 +358,7 @@
       <text x="580" y="237" class="b tp">자기장 측정</text>
       <text x="580" y="272" font-size="22">자기장이 S자로 확 꺾이는</text>
       <text x="580" y="302" font-size="22">‘스위치백’을 자세히 관측</text>
-      <path class="c thin p" d="M850,250 L880,250 L870,225 L900,280 L890,250 L940,250"/>
+      <path class="c thin p zig" d="M850,250 L880,250 L870,225 L900,280 L890,250 L940,250"/>
       <path class="c thin" d="M330,150 Q440,100 555,125" marker-end="url(#ah)"/>
       <path class="c thin" d="M330,180 Q440,240 555,255" marker-end="url(#ah)"/>
     </svg>
@@ -312,6 +381,9 @@
       <g class="rays y" data-cx="90" data-cy="165" data-r1="95" data-r2="125" data-n="12"></g>
       <text x="90" y="174" text-anchor="middle" class="ty b" font-size="28">태양</text>
       <path class="c y" d="M230,110 q30,-15 60,0 t60,0 t60,0 t60,0 t60,0 t60,0" marker-end="url(#ahy)"/>
+      <circle class="spark" r="6"><animateMotion dur="2.6s" repeatCount="indefinite" path="M230,110 q30,-15 60,0 t60,0 t60,0 t60,0 t60,0 t60,0"/></circle>
+      <circle class="spark" r="6"><animateMotion dur="2.6s" begin="-0.9s" repeatCount="indefinite" path="M230,165 q30,-15 60,0 t60,0 t60,0 t60,0 t60,0 t60,0"/></circle>
+      <circle class="spark" r="6"><animateMotion dur="2.6s" begin="-1.7s" repeatCount="indefinite" path="M230,220 q30,-15 60,0 t60,0 t60,0 t60,0 t60,0 t60,0"/></circle>
       <path class="c y" d="M230,165 q30,-15 60,0 t60,0 t60,0 t60,0 t60,0 t60,0" marker-end="url(#ahy)"/>
       <path class="c y" d="M230,220 q30,-15 60,0 t60,0 t60,0 t60,0 t60,0 t60,0" marker-end="url(#ahy)"/>
       <use href="#probe" transform="translate(285,265) scale(1)"/>
@@ -400,7 +472,7 @@
       <text x="770" y="315" font-size="20">태양에서의 거리</text>
       <path class="c y dash" d="M260,305 C330,300 360,220 420,215 S600,205 740,205"/>
       <rect class="c p thin" x="310" y="200" width="110" height="115" rx="8"/>
-      <text x="365" y="265" text-anchor="middle" class="tp b" font-size="40">?</text>
+      <text x="365" y="265" text-anchor="middle" class="tp b pulse" font-size="40">?</text>
       <text x="480" y="260" class="ty" font-size="20">노란 점선 = 예상(가설)</text>
       <text x="480" y="288" class="tp" font-size="20">분홍 상자 = 확인하고 싶은 구간</text>
     </svg>
@@ -419,8 +491,8 @@
   <div class="key">멀리서 찍은 영상과 탐사선이 직접 잰 값을 함께 보면 태양을 더 잘 설명할 수 있어요.</div>
   <div class="fig">
     <svg viewBox="0 0 1000 330" role="img" aria-label="원격 관측과 직접 측정을 합친 벤 다이어그램">
-      <circle class="c bl" cx="385" cy="165" r="162"/>
-      <circle class="c p" cx="615" cy="165" r="162"/>
+      <g class="slideL"><circle class="c bl" cx="385" cy="165" r="162"/></g>
+      <g class="slideR"><circle class="c p" cx="615" cy="165" r="162"/></g>
       <!-- 카메라 -->
       <rect class="c bl thin" x="300" y="95" width="70" height="46" rx="6"/><circle class="c bl thin" cx="335" cy="118" r="14"/><rect class="c bl thin" x="312" y="86" width="18" height="10"/>
       <text x="320" y="185" text-anchor="middle" class="tb b" font-size="23">멀리서 찍은 영상</text>
@@ -433,7 +505,7 @@
       <text x="680" y="245" text-anchor="middle" class="td" font-size="21">한 지점을 정확히</text>
       <text x="500" y="165" text-anchor="middle" class="ty b" font-size="27">더 잘</text>
       <text x="500" y="197" text-anchor="middle" class="ty b" font-size="27">설명!</text>
-      <text x="880" y="110" text-anchor="middle" class="b" font-size="34" transform="rotate(-6 880 110)">감사합니다</text>
+      <g transform="rotate(-6 880 110)"><text x="880" y="110" text-anchor="middle" class="b glowtxt" font-size="34">감사합니다</text></g>
       <path class="c y" d="M820,130 Q880,150 945,125"/>
     </svg>
   </div>
@@ -472,7 +544,7 @@
 </div>
 
 <div id="notes"></div>
-<div id="help">← → 넘기기 · N 발표자 메모 · F 전체 화면</div>
+<div id="help">← → 넘기기 · N 발표자 메모 · F 전체 화면 · M 움직임 끄기/켜기</div>
 
 <script>
 (function(){
@@ -496,20 +568,56 @@
   var slides=[].slice.call(document.querySelectorAll('.slide'));
   var notes=document.getElementById('notes');
   var cur=0;
-  // 별 배경
+  // 별 배경: 반짝이는 별 + 가끔 지나가는 별똥별
+  var motion=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   (function(){
-    var cv=document.getElementById('stars'),x=cv.getContext('2d'),seed=7;
+    var cv=document.getElementById('stars'),x=cv.getContext('2d'),seed=7,stars=[],shoot=null,next=2500;
     function r(){seed=(seed*16807)%2147483647;return seed/2147483647}
-    for(var i=0;i<420;i++){
-      var a=r()*0.8+0.15,sz=r()<0.08?1.8:0.9;
-      x.fillStyle='rgba(255,255,255,'+a.toFixed(2)+')';
-      x.beginPath();x.arc(r()*1280,r()*720,sz*r()+0.3,0,Math.PI*2);x.fill();
+    for(var i=0;i<420;i++) stars.push({x:r()*1280,y:r()*720,s:(r()<0.08?1.8:0.9)*r()+0.3,a:r()*0.8+0.15,sp:r()*2+0.5,ph:r()*6.3,dx:(r()-0.5)*0.02});
+    function frame(t){
+      x.clearRect(0,0,1280,720);
+      for(var i=0;i<stars.length;i++){
+        var st=stars[i], a=motion? st.a*(0.55+0.45*Math.sin(t/1000*st.sp+st.ph)) : st.a;
+        if(motion){st.x+=st.dx; if(st.x<0)st.x=1280; if(st.x>1280)st.x=0;}
+        x.fillStyle='rgba(255,255,255,'+a.toFixed(2)+')';
+        x.beginPath();x.arc(st.x,st.y,st.s,0,6.283);x.fill();
+      }
+      if(motion){
+        if(!shoot && t>next){shoot={x:300+Math.random()*900,y:-20,vx:-(7+Math.random()*4),vy:4+Math.random()*2,life:0}; next=t+3500+Math.random()*4500;}
+        if(shoot){
+          shoot.x+=shoot.vx; shoot.y+=shoot.vy; shoot.life++;
+          var g=x.createLinearGradient(shoot.x,shoot.y,shoot.x-shoot.vx*14,shoot.y-shoot.vy*14);
+          g.addColorStop(0,'rgba(255,255,255,.95)'); g.addColorStop(1,'rgba(255,255,255,0)');
+          x.strokeStyle=g; x.lineWidth=2; x.beginPath(); x.moveTo(shoot.x,shoot.y); x.lineTo(shoot.x-shoot.vx*14,shoot.y-shoot.vy*14); x.stroke();
+          if(shoot.y>760||shoot.x<-200) shoot=null;
+        }
+      }
+      requestAnimationFrame(frame);
     }
+    requestAnimationFrame(frame);
   })();
+  // SVG 글자는 조금씩 늦게 나타나게
+  slides.forEach(function(sl){
+    sl.querySelectorAll('svg text').forEach(function(t,i){ t.style.animationDelay=Math.min(0.5+i*0.07,1.6)+'s'; });
+  });
+  // 선이 그려지는 효과
+  function drawLines(sl){
+    if(!motion) return;
+    var els=sl.querySelectorAll('path.c:not(.dash),circle.c:not(.dash),ellipse.c:not(.dash),rect.c,polyline.c');
+    [].forEach.call(els,function(el,i){
+      if(!el.getTotalLength) return;
+      var L=el.getTotalLength()+2;
+      el.style.strokeDasharray=L;
+      el.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:1100,delay:Math.min(250+i*35,1400),easing:'ease-out',fill:'backwards'});
+    });
+  }
   var tli=document.querySelector('#tl i'),tlabel=document.getElementById('tlabel'),tlname=document.getElementById('tlname');
   function show(i){
+    var prev=cur;
     cur=Math.max(0,Math.min(slides.length-1,i));
+    slides[cur].dataset.dir=(cur<prev)?'prev':'next';
     slides.forEach(function(s,k){s.classList.toggle('active',k===cur)});
+    drawLines(slides[cur]);
     var a=slides[cur].querySelector('aside.notes');
     notes.innerHTML='<div class="who">슬라이드 '+(cur+1)+' · '+(a?a.dataset.who:'')+' · 권장 시간 약 30초</div>'+(a?a.innerHTML:'');
     tli.style.width=(cur/(slides.length-1)*100)+'%';
@@ -528,6 +636,11 @@
     else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
     else if(k==='Home'){show(0)} else if(k==='End'){show(slides.length-1)}
     else if(k==='n'||k==='N'||k==='ㅜ'){notes.classList.toggle('show')}
+    else if(k==='m'||k==='M'||k==='ㅡ'){
+      motion=!motion; document.body.classList.toggle('nomotion',!motion);
+      document.querySelectorAll('svg').forEach(function(v){ if(v.pauseAnimations){ motion?v.unpauseAnimations():v.pauseAnimations(); } });
+      document.getAnimations&&document.getAnimations().forEach(function(a){ if(!motion) a.finish&&a.finish(); });
+    }
     else if(k==='f'||k==='F'||k==='ㄹ'){
       if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
       else{document.exitFullscreen&&document.exitFullscreen()}
