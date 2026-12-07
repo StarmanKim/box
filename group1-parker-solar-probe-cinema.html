@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1모둠 | 태양 가까이에서 태양풍을 만나다 (시네마 버전)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#e5232b; --white:#f5f5f1; --dim:#a9a9a9; --gold:#ffb547; --pink:#ff7088; --blue:#6ec8ff; --green:#7ee0a1; --orange:#ff8a3d;
+    --title:"Black Han Sans","Noto Sans KR","Malgun Gothic",sans-serif;
+    --font:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:var(--font);color:var(--white);word-break:keep-all}
+  #stage{position:absolute;width:1280px;height:720px;left:50%;top:50%;background:#000;overflow:hidden;border-radius:6px;
+    box-shadow:0 0 0 1px #222,0 20px 60px rgba(0,0,0,.9)}
+  #stars{position:absolute;inset:0;width:1280px;height:720px;z-index:0}
+  #stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(circle at 88% 12%,rgba(229,35,43,.20),transparent 38%),
+               radial-gradient(circle at 8% 95%,rgba(70,100,220,.20),transparent 45%)}
+  #stage::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+    background:linear-gradient(180deg,rgba(0,0,0,.55) 0,transparent 12%,transparent 82%,rgba(0,0,0,.75) 100%)}
+  .brand{position:absolute;left:64px;top:16px;z-index:5;font-family:var(--title);font-size:24px;color:var(--red);letter-spacing:1px}
+  .brand span{font-family:var(--font);font-size:14px;color:var(--dim);margin-left:10px;letter-spacing:0;font-weight:500}
+  .slide{position:absolute;inset:0;z-index:2;padding:58px 64px 56px;display:none;flex-direction:column}
+  .slide.active{display:flex;animation:fade .6s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .slide.active .fig{animation:kb 1.4s cubic-bezier(.2,.7,.2,1)}
+  @keyframes kb{from{transform:scale(1.06);opacity:0}to{transform:scale(1);opacity:1}}
+  .ep{font-size:16px;color:var(--dim);font-weight:700;letter-spacing:.5px}
+  .ep b{color:#fff;background:var(--red);padding:2px 9px;border-radius:3px;margin-right:10px;font-size:14px;letter-spacing:1px}
+  h2{font-family:var(--title);font-weight:400;font-size:52px;line-height:1.15;margin:8px 0 10px;text-shadow:0 4px 24px rgba(0,0,0,.9)}
+  h2 .u{color:var(--red)}
+  .key{font-size:24px;font-weight:700;line-height:1.4;padding:8px 18px;border-left:5px solid var(--red);
+    background:linear-gradient(90deg,rgba(229,35,43,.25),rgba(229,35,43,0) 85%)}
+  .key::before{content:"핵심";color:var(--red);font-weight:900;margin-right:12px}
+  .fig{flex:1;min-height:0;margin-top:8px}
+  .fig svg{width:100%;height:100%;display:block;overflow:visible}
+  .cap{font-size:17px;color:#d0d0d0;line-height:1.45;text-align:center;padding:2px 40px 0;text-shadow:0 2px 6px #000}
+  .cap::before{content:"그림 설명";display:inline-block;font-size:12px;font-weight:700;border:1px solid #888;color:#eee;padding:0 6px;border-radius:3px;margin-right:8px;vertical-align:2px}
+  /* 표지 */
+  .herobg{position:absolute;inset:0;width:1280px;height:720px;z-index:0}
+  .cover::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.92) 0,rgba(0,0,0,.6) 42%,transparent 62%)}
+  .hero{position:relative;z-index:2;width:640px;margin-top:60px}
+  .badge{display:inline-block;font-size:15px;font-weight:900;letter-spacing:3px;color:var(--red)}
+  .hero h1{font-family:var(--title);font-weight:400;font-size:78px;line-height:1.08;margin:10px 0 14px;text-shadow:0 6px 30px rgba(0,0,0,.9)}
+  .hero h1 span{color:var(--red)}
+  .meta{font-size:16px;color:#ccc;margin-bottom:16px}
+  .meta em{font-style:normal;color:#46d369;font-weight:700;margin-right:10px}
+  .meta i{font-style:normal;border:1px solid #888;padding:0 6px;margin:0 8px;font-size:13px}
+  .hero .key{font-size:22px;margin-bottom:20px}
+  .btns{display:flex;gap:12px}
+  .btn{font-size:19px;font-weight:700;padding:9px 24px;border-radius:5px}
+  .btn.play{background:#fff;color:#000}
+  .btn.info{background:rgba(109,109,110,.7);color:#fff}
+  .cover .cap{position:absolute;left:64px;right:64px;bottom:52px;z-index:2}
+  /* 참고 자료 */
+  .refs{list-style:none;font-size:20px;line-height:1.4;margin-top:14px}
+  .refs li{margin:9px 0;padding-left:26px;position:relative}
+  .refs li::before{content:"▸";position:absolute;left:0;color:var(--red)}
+  .refs small{color:var(--dim);font-size:15px}
+  .credit{font-size:13px;color:#888;margin-top:6px;text-align:center}
+  /* 진행 막대 */
+  #tl{position:absolute;left:64px;right:64px;bottom:22px;height:4px;background:rgba(255,255,255,.22);z-index:6;border-radius:2px}
+  #tl i{display:block;height:100%;width:0;background:var(--red);transition:width .5s;position:relative;border-radius:2px}
+  #tl i::after{content:"";position:absolute;right:-7px;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--red)}
+  #tlabel{position:absolute;right:64px;bottom:30px;z-index:6;font-size:13px;color:#bbb}
+  #tlname{position:absolute;left:64px;bottom:30px;z-index:6;font-size:13px;color:#bbb}
+  /* SVG 그림 */
+  svg{font-size:25px}
+  svg text{font-family:var(--font);fill:var(--white);font-weight:500;paint-order:stroke;stroke:rgba(0,0,0,.7);stroke-width:4px;stroke-linejoin:round}
+  svg .b{font-weight:800}
+  .c{fill:none;stroke:var(--white);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:url(#glow)}
+  .thin{stroke-width:1.8}
+  .dash{stroke-dasharray:9 8}
+  .y{stroke:var(--gold)} .p{stroke:var(--pink)} .bl{stroke:var(--blue)} .g{stroke:var(--green)} .o{stroke:var(--orange)}
+  .ty{fill:var(--gold)} .tp{fill:var(--pink)} .tb{fill:var(--blue)} .tg{fill:var(--green)} .to{fill:var(--orange)} .td{fill:var(--dim)}
+  .sunfill{fill:url(#sunGrad);filter:url(#bigglow)}
+  .slide aside.notes{display:none}
+  /* 발표자 메모 */
+  #notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:rgba(20,20,20,.97);
+    border-top:3px solid var(--red);padding:14px 28px 18px;font-size:20px;line-height:1.6;display:none;z-index:10}
+  #notes.show{display:block}
+  #notes .who{color:var(--red);font-weight:900;font-size:16px;letter-spacing:.5px}
+  #notes .extra{color:var(--dim);font-size:17px;margin-top:6px}
+  #help{position:fixed;left:12px;bottom:6px;font-size:13px;color:#555;z-index:5}
+</style>
+</head>
+<body>
+
+<!-- 공통 SVG 정의: 분필 질감 필터와 화살촉 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000">
+      <feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="bigglow" filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000">
+      <feGaussianBlur stdDeviation="16" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="sunGrad" cx="45%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset=".55" stop-color="#ff8a3d" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#e5232b" stop-opacity=".30"/>
+    </radialGradient>
+    <marker id="ah" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M1,1 L10,6 L1,11" fill="none" stroke="#f5f5f1" stroke-width="2.2" stroke-linecap="round"/></marker>
+    <marker id="ahy" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M1,1 L10,6 L1,11" fill="none" stroke="#ffb547" stroke-width="2.2" stroke-linecap="round"/></marker>
+    <marker id="ahb" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M1,1 L10,6 L1,11" fill="none" stroke="#6ec8ff" stroke-width="2.2" stroke-linecap="round"/></marker>
+    <!-- 파커 탐사선 아이콘: 왼쪽이 방열판 -->
+    <g id="probe">
+      <path class="c y" d="M-14,-34 Q-24,0 -14,34" stroke-width="5"/>
+      <rect class="c" x="-8" y="-16" width="30" height="32" rx="3"/>
+      <path class="c bl thin" d="M4,-16 L-4,-30 M4,16 L-4,30"/>
+      <path class="c thin" d="M22,0 L38,0"/>
+    </g>
+  </defs>
+</svg>
+
+<div id="stage">
+<canvas id="stars" width="1280" height="720"></canvas>
+<div class="brand">1모둠<span>태양 탐사 시리즈</span></div>
+<div id="tl"><i></i></div><div id="tlname"></div><div id="tlabel"></div>
+
+<!-- 1. 표지 -->
+<section class="slide cover">
+  <svg class="herobg" viewBox="0 0 1280 720" role="img" aria-label="거대한 태양과 코로나, 태양풍을 맞으며 다가가는 파커 탐사선">
+    <circle class="c y sunfill" cx="1090" cy="330" r="220"/>
+    <g class="rays y" data-cx="1090" data-cy="330" data-r1="236" data-r2="300" data-n="30"></g>
+    <text x="1090" y="345" text-anchor="middle" class="ty b" font-size="44">태양</text>
+    <text x="905" y="40" class="ty" font-size="22">코로나(바깥 대기)</text>
+    <path class="c dash" d="M820,250 L640,215" marker-end="url(#ah)"/>
+    <path class="c dash" d="M790,340 L640,340" marker-end="url(#ah)"/>
+    <path class="c dash" d="M820,430 L640,465" marker-end="url(#ah)"/>
+    <text x="655" y="300" font-size="21">← 태양풍</text>
+    <use href="#probe" transform="translate(745,515) scale(-2.2,2.2)"/>
+    <text x="745" y="598" text-anchor="middle" class="tb b" font-size="22">파커 태양 탐사선</text>
+  </svg>
+  <div class="hero">
+    <div class="badge">1모둠 발표</div>
+    <h1>태양 가까이에서<br><span>태양풍</span>을 만나다</h1>
+    <div class="meta"><em>과학 다큐</em>2026<i>중2</i>별과 우주 · 태양 탐사 · 파커 태양 탐사선</div>
+    <div class="key">파커 태양 탐사선은 지금까지 태양에 가장 가까이 다가간 탐사선이에요.</div>
+    <div class="btns"><span class="btn play">▶ 발표 시작</span><span class="btn info">발표: 학생A · 학생B</span></div>
+  </div>
+  <div class="cap">오른쪽의 빛나는 원이 태양, 바깥 물결선이 코로나예요. 점선 화살표는 태양에서 퍼져 나오는 태양풍이고, 그 아래가 방열판으로 태양을 막으며 다가가는 파커 탐사선이에요.</div>
+  <aside class="notes" data-who="발표 학생A">
+    <p>안녕하세요. 저희는 1모둠입니다. 저희 모둠은 태양 탐사, 파커 태양 탐사선에 대해 조사했습니다. 발표 제목은 "태양 가까이에서 태양풍을 만나다"입니다.</p>
+  </aside>
+</section>
+
+<!-- 2. 탐사 목적 -->
+<section class="slide">
+  <div class="ep"><b>EP.02</b>탐사 목적 · 태양의 코로나와 태양풍</div>
+  <h2>코로나의 <span class="u">두 가지 수수께끼</span></h2>
+  <div class="key">코로나가 어떻게 뜨거워지고, 태양풍 입자가 어떻게 빨라지는지 알아내려 했어요.</div>
+  <div class="fig">
+    <svg viewBox="0 0 1000 330" role="img" aria-label="태양 표면과 코로나 온도 비교, 두 가지 질문 마인드맵">
+      <circle class="c y sunfill" cx="190" cy="165" r="85"/>
+      <g class="rays o" data-cx="190" data-cy="165" data-r1="98" data-r2="140" data-n="14"></g>
+      <text x="190" y="158" text-anchor="middle" class="b ty">표면(광구)</text>
+      <text x="190" y="190" text-anchor="middle" class="ty">약 5,500 °C</text>
+      <text x="190" y="28" text-anchor="middle" class="to b">코로나: 100만 °C 이상!</text>
+      <path class="c thin" d="M335,165 L455,165" marker-end="url(#ah)"/>
+      <text x="395" y="150" text-anchor="middle" font-size="21" class="td">왜?</text>
+      <ellipse class="c" cx="575" cy="165" rx="115" ry="48"/>
+      <text x="575" y="174" text-anchor="middle" class="b">코로나의 수수께끼</text>
+      <path class="c p" d="M650,128 Q690,80 735,72" marker-end="url(#ahy)"/>
+      <path class="c bl" d="M650,202 Q690,250 735,258" marker-end="url(#ahy)"/>
+      <text x="748" y="62" class="tp b">① 표면보다 훨씬</text>
+      <text x="748" y="94" class="tp b">뜨거운 까닭은?</text>
+      <text x="748" y="250" class="tb b">② 태양풍 입자는</text>
+      <text x="748" y="282" class="tb b">어떻게 빨라질까?</text>
+      <text x="748" y="314" class="td" font-size="21">(초속 약 300~800 km)</text>
+    </svg>
+  </div>
+  <div class="cap">왼쪽 태양 그림은 표면(약 5,500 °C)보다 바깥 대기인 코로나(100만 °C 이상)가 더 뜨겁다는 것을 보여 줘요. 오른쪽 마인드맵은 파커가 풀려는 두 질문이에요.</div>
+  <aside class="notes" data-who="발표 학생A">
+    <p>먼저 탐사 목적을 말씀드리겠습니다. 태양의 바깥 대기인 코로나가 어떻게 가열되고, 태양풍 입자가 어떻게 빨라지는지 알아보려 했어요.</p>
+    <p class="extra">(덧붙일 수 있는 말) 불에서 멀어질수록 보통 덜 뜨거운데, 태양은 표면보다 바깥의 코로나가 훨씬 뜨거워요. 그래서 수수께끼예요.</p>
+  </aside>
+</section>
+
+<!-- 3. 탐사 과정 1: 발사 -->
+<section class="slide">
+  <div class="ep"><b>EP.03</b>탐사 과정 · 발사</div>
+  <h2>2018년, <span class="u">파커가 출발했어요</span></h2>
+  <div class="key">NASA는 2018년 8월 12일에 파커 태양 탐사선을 발사했어요.</div>
+  <div class="fig">
+    <svg viewBox="0 0 1000 330" role="img" aria-label="로켓 발사 그림과 탐사 연표">
+      <!-- 로켓 -->
+      <path class="c" d="M120,215 L120,95 Q140,40 160,95 L160,215 Z"/>
+      <path class="c thin" d="M120,180 L98,215 L120,215 M160,180 L182,215 L160,215"/>
+      <circle class="c bl thin" cx="140" cy="115" r="10"/>
+      <path class="c o" d="M126,222 Q140,270 154,222 M132,224 Q140,252 148,224"/>
+      <text x="140" y="300" text-anchor="middle" font-size="22">델타 Ⅳ 헤비 로켓</text>
+      <!-- 탐사선과 방열판 -->
+      <use href="#probe" transform="translate(470,95) scale(1.7)"/>
+      <path class="c thin" d="M440,50 Q420,25 470,18" marker-end="url(#ah)"/>
+      <text x="480" y="26" font-size="22" class="ty">방열판: 두께 약 11.4 cm,</text>
+      <text x="480" y="54" font-size="22" class="ty">태양 쪽 약 1,400 °C를 견뎌요</text>
+      <text x="580" y="110" font-size="22" class="td">이름: 태양풍을 예측한 과학자</text>
+      <text x="580" y="138" font-size="22" class="td">유진 파커(Eugene Parker)</text>
+      <!-- 연표 -->
+      <path class="c" d="M260,215 L980,215" marker-end="url(#ah)"/>
+      <g font-size="21">
+        <circle class="c y" cx="300" cy="215" r="8"/><text x="300" y="255" text-anchor="middle" class="ty b">2018.8 발사</text>
+        <circle class="c" cx="470" cy="215" r="7"/><text x="470" y="195" text-anchor="middle">2018.10 첫 금성 근접</text>
+        <circle class="c" cx="660" cy="215" r="7"/><text x="660" y="255" text-anchor="middle">2021.4 코로나 진입</text>
+        <circle class="c" cx="860" cy="215" r="7"/><text x="860" y="195" text-anchor="middle">2024.12 가장 가까이</text>
+      </g>
+      <text x="620" y="305" text-anchor="middle" font-size="21" class="td">(미국 플로리다 케이프커내버럴에서 발사)</text>
+    </svg>
+  </div>
+  <div class="cap">왼쪽은 파커를 실은 로켓이에요. 위쪽은 태양열을 막는 방열판을 단 탐사선이고, 아래 화살표는 발사부터 태양에 가장 가까이 간 때까지의 연표예요.</div>
+  <aside class="notes" data-who="발표 학생A">
+    <p>다음은 탐사 과정입니다. NASA는 2018년에 파커를 발사했어요.</p>
+    <p class="extra">(덧붙일 수 있는 말) 탐사선 이름은 1958년에 태양풍이 있다고 예측한 과학자 유진 파커의 이름에서 따왔어요. 앞쪽 방열판 덕분에 뒤쪽 장비는 거의 실온에 가까운 온도로 지켜져요.</p>
+  </aside>
+</section>
+
+<!-- 4. 탐사 과정 2: 금성 중력 도움 -->
+<section class="slide">
+  <div class="ep"><b>EP.04</b>탐사 과정 · 금성을 이용한 접근 경로</div>
+  <h2>금성 옆을 지나며 <span class="u">궤도를 좁혀요</span></h2>
+  <div class="key">파커는 금성의 중력을 이용해 궤도를 바꾸며 태양에 점점 가까이 다가갔어요.</div>
+  <div class="fig">
+    <svg viewBox="0 0 1000 330" role="img" aria-label="금성 근접 비행으로 점점 작아지는 파커의 궤도">
+      <g transform="translate(50,12) scale(0.85)">
+      <circle class="c thin dash" cx="330" cy="190" r="170"/>
+      <circle class="c thin dash g" cx="330" cy="190" r="125"/>
+      <ellipse class="c thin bl" cx="280" cy="190" rx="120" ry="109"/>
+      <ellipse class="c thin bl" cx="285" cy="190" rx="90" ry="78" opacity=".85"/>
+      <ellipse class="c thin bl" cx="273" cy="190" rx="75" ry="55" opacity=".75"/>
+      <ellipse class="c bl" cx="267" cy="190" rx="70" ry="38"/>
+      <circle class="c y sunfill" cx="330" cy="190" r="10"/>
+      <text x="350" y="182" class="ty b" font-size="22">태양</text>
+      <circle class="c g" cx="205" cy="190" r="9"/>
+      <text x="170" y="228" text-anchor="middle" class="tg b" font-size="22">금성</text>
+      <circle class="c" cx="330" cy="20" r="9"/>
+      <text x="350" y="26" font-size="22">지구 궤도</text>
+      <text x="40" y="96" class="tg" font-size="21">금성 궤도</text>
+      <path class="c y thin" d="M420,120 Q380,140 360,175" marker-end="url(#ahy)"/>
+      <text x="425" y="115" class="ty" font-size="21">점점 가까이!</text>
+      </g>
+      <g font-size="24">
+        <text x="590" y="40">• 금성 근접 비행 <tspan class="ty b">7번</tspan> (2018~2024)</text>
+        <text x="590" y="85">• 지날 때마다 궤도가 태양 쪽으로</text>
+        <text x="590" y="130">• 2024.12.24 가장 가까이:</text>
+        <text x="615" y="164" class="tb">태양 표면에서 약 610만 km</text>
+        <text x="615" y="198" class="tb">속도 시속 약 69만 km</text>
+      </g>
+      <rect class="c p" x="580" y="230" width="400" height="80" rx="14"/>
+      <text x="780" y="263" text-anchor="middle" class="tp b">태양에 다가가려면</text>
+      <text x="780" y="295" text-anchor="middle" class="tp b">오히려 속도를 줄여야 해요!</text>
+    </svg>
+  </div>
+  <div class="cap">가운데 점이 태양, 점선은 지구와 금성의 궤도예요. 파란 타원은 파커의 궤도로, 금성을 지날 때마다 점점 작아져 태양에 더 가까이 가요. (그림은 이해를 돕기 위한 것으로 실제 크기 비율과 달라요.)</div>
+  <aside class="notes" data-who="발표 학생A">
+    <p>파커는 금성의 중력을 이용해 궤도를 바꾸고 태양에 점차 접근했어요.</p>
+    <p class="extra">(덧붙일 수 있는 말) 지구에서 출발한 탐사선은 지구와 함께 태양 둘레를 빠르게 돌고 있어서, 태양 쪽으로 떨어지려면 그 속도를 줄여야 해요. 금성 옆을 지날 때 금성의 중력이 파커의 속도를 줄여 주어서 연료를 아끼며 궤도를 좁힐 수 있었어요.</p>
+  </aside>
+</section>
+
+<!-- 5. 탐사 성과 -->
+<section class="slide">
+  <div class="ep"><b>EP.05</b>탐사 성과 · 코로나 진입과 측정 결과</div>
+  <h2>처음으로 <span class="u">코로나 속으로!</span></h2>
+  <div class="key">2021년, 파커는 처음으로 코로나 안에 들어가 입자와 자기장을 직접 측정했어요.</div>
+  <div class="fig">
+    <svg viewBox="0 0 1000 330" role="img" aria-label="코로나 경계 안으로 들어간 파커 탐사선과 측정 내용">
+      <circle class="c y sunfill" cx="-40" cy="165" r="170"/>
+      <text x="40" y="172" class="ty b" font-size="30">태양</text>
+      <path class="c o dash" d="M-40,-155 A320,320 0 0 1 -40,485"/>
+      <text x="292" y="22" class="to b" font-size="22">코로나의 바깥 경계</text>
+      <text x="292" y="48" class="to" font-size="20">(알프벤 임계면, 태양 중심에서 약 1,300만 km)</text>
+      <path class="c bl dash thin" d="M420,10 Q220,165 420,320" marker-end="url(#ahb)"/>
+      <use href="#probe" transform="translate(265,165) scale(1.3)"/>
+      <text x="215" y="240" class="tb b" font-size="22">2021. 4. 28</text>
+      <text x="215" y="266" class="tb" font-size="22">코로나 진입!</text>
+      <!-- 측정 내용 -->
+      <rect class="c" x="560" y="80" width="420" height="95" rx="14"/>
+      <text x="580" y="117" class="b ty">입자 측정</text>
+      <text x="580" y="155" font-size="22">태양풍 입자의 속도·밀도·온도</text>
+      <rect class="c" x="560" y="200" width="420" height="115" rx="14"/>
+      <text x="580" y="237" class="b tp">자기장 측정</text>
+      <text x="580" y="272" font-size="22">자기장이 S자로 확 꺾이는</text>
+      <text x="580" y="302" font-size="22">‘스위치백’을 자세히 관측</text>
+      <path class="c thin p" d="M850,250 L880,250 L870,225 L900,280 L890,250 L940,250"/>
+      <path class="c thin" d="M330,150 Q440,100 555,125" marker-end="url(#ah)"/>
+      <path class="c thin" d="M330,180 Q440,240 555,255" marker-end="url(#ah)"/>
+    </svg>
+  </div>
+  <div class="cap">왼쪽 큰 원은 태양, 주황 점선은 코로나의 바깥 경계예요. 파란 점선을 따라 움직이던 파커가 경계 안으로 들어가, 오른쪽처럼 입자와 자기장을 그 자리에서 직접 쟀어요.</div>
+  <aside class="notes" data-who="발표 학생B">
+    <p>이 탐사로 새로 알게 된 점은 다음과 같습니다. 2021년에 파커는 처음으로 코로나 안으로 들어갔어요. 그곳에서 입자와 자기장을 직접 측정했어요.</p>
+    <p class="extra">(덧붙일 수 있는 말) 코로나 진입은 2021년 4월 28일에 있었고, NASA는 자료를 분석한 뒤 2021년 12월에 발표했어요. 사람이 만든 물체가 태양의 대기 속에 들어간 것은 처음이에요.</p>
+  </aside>
+</section>
+
+<!-- 6. 인류에게 미친 영향 1 -->
+<section class="slide">
+  <div class="ep"><b>EP.06</b>인류에게 미친 영향 · 태양풍의 여행</div>
+  <h2>태양풍은 <span class="u">지구까지 와요</span></h2>
+  <div class="key">태양풍이 지구 근처까지 오는 과정을 알면 우주 날씨를 이해할 수 있어요.</div>
+  <div class="fig">
+    <svg viewBox="0 0 1000 330" role="img" aria-label="태양에서 지구까지 이동하는 태양풍과 지구 자기장">
+      <circle class="c y sunfill" cx="90" cy="165" r="85"/>
+      <g class="rays y" data-cx="90" data-cy="165" data-r1="95" data-r2="125" data-n="12"></g>
+      <text x="90" y="174" text-anchor="middle" class="ty b" font-size="28">태양</text>
+      <path class="c y" d="M230,110 q30,-15 60,0 t60,0 t60,0 t60,0 t60,0 t60,0" marker-end="url(#ahy)"/>
+      <path class="c y" d="M230,165 q30,-15 60,0 t60,0 t60,0 t60,0 t60,0 t60,0" marker-end="url(#ahy)"/>
+      <path class="c y" d="M230,220 q30,-15 60,0 t60,0 t60,0 t60,0 t60,0 t60,0" marker-end="url(#ahy)"/>
+      <use href="#probe" transform="translate(285,265) scale(1)"/>
+      <text x="320" y="300" class="tb" font-size="21">파커: 출발점 가까이에서 측정</text>
+      <text x="440" y="60" text-anchor="middle" class="b">태양풍 (보통 며칠 걸려 도착)</text>
+      <path class="c thin dash" d="M200,30 L760,30" marker-start="url(#ah)" marker-end="url(#ah)"/>
+      <text x="480" y="20" text-anchor="middle" class="td" font-size="20">약 1억 5천만 km</text>
+      <!-- 지구와 자기권 -->
+      <circle class="c bl" cx="840" cy="165" r="40"/>
+      <path class="c g thin" d="M840,165 m-75,-70 Q770,165 765,235"/>
+      <path class="c g thin" d="M790,70 Q720,165 790,260 M790,70 Q900,40 990,90 M790,260 Q900,290 990,240"/>
+      <path class="c g" d="M825,122 l8,-10 l8,10 l8,-10" />
+      <path class="c g" d="M825,208 l8,10 l8,-10 l8,10" />
+      <text x="840" y="173" text-anchor="middle" class="tb b" font-size="22">지구</text>
+      <text x="900" y="122" class="tg" font-size="20">오로라</text>
+      <text x="870" y="320" text-anchor="middle" class="tg" font-size="21">지구 자기장이 막아 줘요</text>
+    </svg>
+  </div>
+  <div class="cap">태양(왼쪽)에서 나온 태양풍(노란 물결 화살표)이 우주를 건너 지구(오른쪽)에 닿아요. 초록 선은 태양풍을 막아 주는 지구 자기장이고, 극지방에는 오로라가 생겨요.</div>
+  <aside class="notes" data-who="발표 학생B">
+    <p>이 탐사는 인류에게 이런 영향을 주었습니다. 태양풍이 지구 근처까지 오는 과정을 이해하면,</p>
+    <p class="extra">(덧붙일 수 있는 말) 태양풍은 보통 초속 수백 km로 날아와 지구까지 며칠이 걸려요. 지구 자기장이 대부분을 막아 주고, 극지방에서는 오로라가 생겨요.</p>
+  </aside>
+</section>
+
+<!-- 7. 인류에게 미친 영향 2 -->
+<section class="slide">
+  <div class="ep"><b>EP.07</b>인류에게 미친 영향 · 우주 날씨</div>
+  <h2><span class="u">우주 날씨</span>가 우리 생활에 주는 영향</h2>
+  <div class="key">태양풍을 잘 알면 우주 날씨가 위성과 통신에 주는 영향을 연구하는 데 도움이 돼요.</div>
+  <div class="fig">
+    <svg viewBox="0 0 1000 330" role="img" aria-label="우주 날씨 마인드맵">
+      <path class="c y" d="M420,165 q-20,-55 40,-60 q20,-40 80,-20 q50,-30 80,15 q60,10 40,65 q20,50 -40,60 q-30,40 -85,15 q-50,30 -80,-15 q-55,-10 -35,-60 z"/>
+      <text x="500" y="160" text-anchor="middle" class="ty b" font-size="34">우주 날씨</text>
+      <text x="500" y="194" text-anchor="middle" class="td" font-size="20">(태양 활동이 만드는 변화)</text>
+      <!-- 가지 -->
+      <path class="c thin" d="M430,120 L280,60" marker-end="url(#ah)"/>
+      <path class="c thin" d="M575,115 L720,60" marker-end="url(#ah)"/>
+      <path class="c thin" d="M430,215 L280,275" marker-end="url(#ah)"/>
+      <path class="c thin" d="M580,215 L720,275" marker-end="url(#ah)"/>
+      <!-- 위성 -->
+      <rect class="c bl" x="60" y="40" width="34" height="26"/><path class="c bl thin" d="M60,53 L30,53 M94,53 L124,53 M20,40 h20 v26 h-20z M114,40 h20 v26 h-20z"/>
+      <text x="150" y="62" class="tb b">인공위성 고장</text>
+      <!-- 통신 -->
+      <path class="c p" d="M760,70 L775,30 L790,70 M775,30 m-12,-6 a14,14 0 0 1 24,0 M775,30 m-20,-12 a24,24 0 0 1 40,0"/>
+      <text x="805" y="62" class="tp b">통신·GPS 오류</text>
+      <!-- 전력 -->
+      <path class="c o" d="M90,300 L110,240 L130,300 M96,280 L124,280 M100,262 L120,262 M85,245 L135,245"/>
+      <text x="150" y="290" class="to b">전력망 문제</text>
+      <!-- 우주인 -->
+      <circle class="c g" cx="775" cy="268" r="16"/><path class="c g thin" d="M760,268 h30 M775,284 v26"/>
+      <text x="805" y="290" class="tg b">우주인 방사선 위험</text>
+    </svg>
+  </div>
+  <div class="cap">가운데 구름이 ‘우주 날씨’예요. 네 갈래 화살표는 강한 태양 활동이 인공위성, 통신·GPS, 전력망, 우주인에게 줄 수 있는 영향을 나타내요.</div>
+  <aside class="notes" data-who="발표 학생B">
+    <p>우주 날씨가 위성과 통신에 미치는 영향을 연구하는 데 도움이 돼요.</p>
+    <p class="extra">(덧붙일 수 있는 말) 우주 날씨는 태양 활동 때문에 지구 주변 우주 환경이 바뀌는 것을 말해요. 날씨 예보처럼 우주 날씨도 미리 알면 위성과 통신을 보호할 준비를 할 수 있어요.</p>
+  </aside>
+</section>
+
+<!-- 8. 새로운 탐사 계획 -->
+<section class="slide">
+  <div class="ep"><b>EP.08</b>우리 모둠의 새로운 탐사 계획 · 후속 탐사</div>
+  <h2>두 탐사선으로 <span class="u">함께 재 보기</span></h2>
+  <div class="key">같은 태양 활동을 두 탐사선이 다른 거리에서 관측해 입자 속도가 크게 달라지는 구간을 찾고 싶어요.</div>
+  <div class="fig">
+    <svg viewBox="0 0 1000 330" role="img" aria-label="두 탐사선 관측 계획과 예상 그래프">
+      <circle class="c y sunfill" cx="60" cy="80" r="55"/>
+      <text x="60" y="88" text-anchor="middle" class="ty b" font-size="22">태양</text>
+      <path class="c o" d="M118,70 q25,-20 45,0 q20,20 45,0" marker-end="url(#ah)"/>
+      <text x="140" y="28" class="to" font-size="21">같은 태양 활동</text>
+      <path class="c thin dash" d="M215,80 L960,80" marker-end="url(#ah)"/>
+      <use href="#probe" transform="translate(300,80) scale(1.1)"/>
+      <text x="300" y="140" text-anchor="middle" class="tb b" font-size="22">탐사선 A</text>
+      <text x="300" y="165" text-anchor="middle" class="td" font-size="19">(태양 가까이)</text>
+      <use href="#probe" transform="translate(760,80) scale(1.1)"/>
+      <text x="760" y="140" text-anchor="middle" class="tp b" font-size="22">탐사선 B</text>
+      <text x="760" y="165" text-anchor="middle" class="td" font-size="19">(지구 근처)</text>
+      <text x="530" y="65" text-anchor="middle" class="td" font-size="20">비교!</text>
+      <path class="c thin" d="M370,55 Q530,15 690,55" marker-start="url(#ah)" marker-end="url(#ah)"/>
+      <!-- 예상 그래프 -->
+      <path class="c" d="M240,320 L240,190" marker-end="url(#ah)"/>
+      <path class="c" d="M240,320 L760,320" marker-end="url(#ah)"/>
+      <text x="230" y="205" text-anchor="end" font-size="20">입자 속도</text>
+      <text x="770" y="315" font-size="20">태양에서의 거리</text>
+      <path class="c y dash" d="M260,305 C330,300 360,220 420,215 S600,205 740,205"/>
+      <rect class="c p thin" x="310" y="200" width="110" height="115" rx="8"/>
+      <text x="365" y="265" text-anchor="middle" class="tp b" font-size="40">?</text>
+      <text x="480" y="260" class="ty" font-size="20">노란 점선 = 예상(가설)</text>
+      <text x="480" y="288" class="tp" font-size="20">분홍 상자 = 확인하고 싶은 구간</text>
+    </svg>
+  </div>
+  <div class="cap">위쪽은 태양 가까이의 탐사선 A와 지구 근처의 탐사선 B가 같은 태양 활동을 관측하는 계획이에요. 아래 그래프는 거리에 따라 입자 속도가 어떻게 변할지 우리 모둠이 세운 예상(가설)이에요.</div>
+  <aside class="notes" data-who="발표 학생B">
+    <p>저희 모둠은 이 성과를 바탕으로 새로운 탐사 계획을 세웠습니다. 같은 태양 활동을 두 탐사선이 서로 다른 거리에서 관측해 입자 속도가 어느 구간에서 크게 달라지는지 비교해 보고 싶어요.</p>
+    <p class="extra">(덧붙일 수 있는 말) 그래프의 노란 점선은 실제 측정값이 아니라 우리 모둠의 예상이에요. 두 탐사선의 값을 비교하면 이 예상이 맞는지 확인할 수 있어요.</p>
+  </aside>
+</section>
+
+<!-- 9. 우주 탐사의 의의 -->
+<section class="slide">
+  <div class="ep"><b>EP.09</b>우주 탐사의 의의 · 마무리</div>
+  <h2>멀리서 보기 + 가까이서 재기</h2>
+  <div class="key">멀리서 찍은 영상과 탐사선이 직접 잰 값을 함께 보면 태양을 더 잘 설명할 수 있어요.</div>
+  <div class="fig">
+    <svg viewBox="0 0 1000 330" role="img" aria-label="원격 관측과 직접 측정을 합친 벤 다이어그램">
+      <circle class="c bl" cx="385" cy="165" r="162"/>
+      <circle class="c p" cx="615" cy="165" r="162"/>
+      <!-- 카메라 -->
+      <rect class="c bl thin" x="300" y="95" width="70" height="46" rx="6"/><circle class="c bl thin" cx="335" cy="118" r="14"/><rect class="c bl thin" x="312" y="86" width="18" height="10"/>
+      <text x="320" y="185" text-anchor="middle" class="tb b" font-size="23">멀리서 찍은 영상</text>
+      <text x="320" y="218" text-anchor="middle" class="td" font-size="21">(망원경·카메라)</text>
+      <text x="320" y="245" text-anchor="middle" class="td" font-size="21">전체 모습을 봐요</text>
+      <!-- 탐사선 -->
+      <use href="#probe" transform="translate(665,115) scale(1)"/>
+      <text x="680" y="185" text-anchor="middle" class="tp b">직접 잰 값</text>
+      <text x="680" y="218" text-anchor="middle" class="td" font-size="21">(탐사선 측정)</text>
+      <text x="680" y="245" text-anchor="middle" class="td" font-size="21">한 지점을 정확히</text>
+      <text x="500" y="165" text-anchor="middle" class="ty b" font-size="27">더 잘</text>
+      <text x="500" y="197" text-anchor="middle" class="ty b" font-size="27">설명!</text>
+      <text x="880" y="110" text-anchor="middle" class="b" font-size="34" transform="rotate(-6 880 110)">감사합니다</text>
+      <path class="c y" d="M820,130 Q880,150 945,125"/>
+    </svg>
+  </div>
+  <div class="cap">파란 원은 멀리서 찍은 영상, 분홍 원은 탐사선이 직접 잰 값이에요. 두 원이 겹치는 가운데처럼 두 자료를 함께 쓰면 태양에서 일어나는 일을 더 잘 설명할 수 있어요.</div>
+  <aside class="notes" data-who="발표 학생B">
+    <p>끝으로 저희가 생각한 우주 탐사의 의의입니다. 멀리서 찍은 영상과 탐사선이 직접 잰 값을 함께 보면 태양에서 일어나는 일을 더 잘 설명할 수 있어요. 이상으로 발표를 마치겠습니다. 들어 주셔서 감사합니다.</p>
+  </aside>
+</section>
+
+<!-- 10. 참고 자료 -->
+<section class="slide">
+  <div class="ep"><b>EP.10</b>참고 자료</div>
+  <h2>우리가 <span class="u">찾아본 자료</span></h2>
+  <div class="key">발표 내용은 NASA 등 믿을 수 있는 기관의 자료로 확인했어요.</div>
+  <div style="display:flex;gap:24px;flex:1;min-height:0">
+    <ul class="refs" style="flex:1">
+      <li>NASA, 「Parker Solar Probe」 임무 소개 페이지<br><small>science.nasa.gov/mission/parker-solar-probe</small></li>
+      <li>NASA 보도자료, 「NASA Enters the Solar Atmosphere for the First Time」 (2021. 12. 14.)<br><small>코로나 진입(2021. 4. 28.) 발표</small></li>
+      <li>NASA, 파커 태양 탐사선의 태양 최근접 통과 소식 (2024. 12.)<br><small>2024. 12. 24. 태양 표면에서 약 610만 km</small></li>
+      <li>존스홉킨스 대학교 응용물리연구소(APL), Parker Solar Probe 웹사이트<br><small>parkersolarprobe.jhuapl.edu</small></li>
+      <li>Kasper 외, 《Physical Review Letters》 127, 255101 (2021)<br><small>코로나 진입 관측 논문</small></li>
+    </ul>
+    <svg viewBox="0 0 240 240" style="width:220px;flex:none" role="img" aria-label="책과 돋보기 그림">
+      <path class="c" d="M30,170 L30,70 Q75,55 115,75 Q155,55 200,70 L200,170 Q155,155 115,175 Q75,155 30,170 Z M115,75 L115,175"/>
+      <path class="c thin" d="M48,95 h45 M48,115 h45 M48,135 h40 M137,95 h45 M137,115 h45"/>
+      <circle class="c y" cx="165" cy="150" r="30"/><path class="c y" d="M186,172 L220,206" stroke-width="6"/>
+    </svg>
+  </div>
+  <div class="cap">오른쪽 그림은 책과 돋보기예요. 자료를 꼼꼼히 확인했다는 뜻이에요.</div>
+  <div class="credit">만든이 2026 제주서중학교 과학교사 김규남 선생님 · 이 웹앱과 자체 안내문의 무단 복제·재배포를 금합니다.</div>
+  <aside class="notes" data-who="발표 학생A·B">
+    <p>(참고 자료 화면을 띄워 둔 채로 질문을 받습니다.)</p>
+  </aside>
+</section>
+
+</div>
+
+<div id="notes"></div>
+<div id="help">← → 넘기기 · N 발표자 메모 · F 전체 화면</div>
+
+<script>
+(function(){
+  // 코로나 물결선 그리기
+  document.querySelectorAll('g.rays').forEach(function(g){
+    var cx=+g.dataset.cx, cy=+g.dataset.cy, r1=+g.dataset.r1, r2=+g.dataset.r2, n=+g.dataset.n;
+    var cls=g.getAttribute('class').replace('rays','').trim();
+    for(var i=0;i<n;i++){
+      var a=(i/n)*Math.PI*2, pts=[], steps=5;
+      for(var s=0;s<=steps;s++){
+        var r=r1+(r2-r1)*s/steps, off=(s%2?1:-1)*0.05;
+        pts.push((cx+r*Math.cos(a+off)).toFixed(1)+','+(cy+r*Math.sin(a+off)).toFixed(1));
+      }
+      var p=document.createElementNS('http://www.w3.org/2000/svg','polyline');
+      p.setAttribute('points',pts.join(' '));
+      p.setAttribute('class','c thin '+cls);
+      g.appendChild(p);
+    }
+  });
+
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var notes=document.getElementById('notes');
+  var cur=0;
+  // 별 배경
+  (function(){
+    var cv=document.getElementById('stars'),x=cv.getContext('2d'),seed=7;
+    function r(){seed=(seed*16807)%2147483647;return seed/2147483647}
+    for(var i=0;i<420;i++){
+      var a=r()*0.8+0.15,sz=r()<0.08?1.8:0.9;
+      x.fillStyle='rgba(255,255,255,'+a.toFixed(2)+')';
+      x.beginPath();x.arc(r()*1280,r()*720,sz*r()+0.3,0,Math.PI*2);x.fill();
+    }
+  })();
+  var tli=document.querySelector('#tl i'),tlabel=document.getElementById('tlabel'),tlname=document.getElementById('tlname');
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,k){s.classList.toggle('active',k===cur)});
+    var a=slides[cur].querySelector('aside.notes');
+    notes.innerHTML='<div class="who">슬라이드 '+(cur+1)+' · '+(a?a.dataset.who:'')+' · 권장 시간 약 30초</div>'+(a?a.innerHTML:'');
+    tli.style.width=(cur/(slides.length-1)*100)+'%';
+    tlabel.textContent='EP '+(cur+1)+' / '+slides.length;
+    var h=slides[cur].querySelector('h2,h1'); tlname.textContent=h?h.innerText.replace(/\s+/g,' '):'';
+    if(location.hash!=='#'+(cur+1)) history.replaceState(null,'','#'+(cur+1));
+  }
+  function fit(){
+    var st=document.getElementById('stage');
+    var sc=Math.min(window.innerWidth/1300,window.innerHeight/740);
+    st.style.transform='translate(-50%,-50%) scale('+sc+')';
+  }
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home'){show(0)} else if(k==='End'){show(slides.length-1)}
+    else if(k==='n'||k==='N'||k==='ㅜ'){notes.classList.toggle('show')}
+    else if(k==='f'||k==='F'||k==='ㄹ'){
+      if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+      else{document.exitFullscreen&&document.exitFullscreen()}
+    }
+  });
+  var tx=null;
+  document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(tx===null)return; var dx=e.changedTouches[0].clientX-tx;
+    if(Math.abs(dx)>50) show(cur+(dx<0?1:-1)); tx=null;
+  });
+  window.addEventListener('resize',fit);
+  fit();
+  var h=parseInt(location.hash.slice(1),10);
+  show(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
